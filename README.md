@@ -2,6 +2,8 @@
 
 A standalone addon for WoW Forever (interface 16001). Timers are saved by full name (including surname) and game mode in account-wide SavedVariables. A saved timer keeps counting down while you play another character or leave the game.
 
+The addon's original code and artwork are available under the [MIT License](LICENSE). Bundled libraries retain their upstream terms.
+
 ## First run
 
 1. Put the folder `ForeverCraftingCDReminders` directly under `World of Warcraft\_forever_\Interface\AddOns`. Keep its `.toc`, Lua files, `Libs` and `Art` directories together. Restart the client after installation and enable the addon for every character you want to track.

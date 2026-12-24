@@ -1,0 +1,19 @@
+package-as: ForeverCraftingCDReminders
+
+manual-changelog:
+  filename: NEXT_CHANGELOG.md
+  markup-type: markdown
+
+ignore:
+  - .github
+  - .gitignore
+  - .pkgmeta
+  - tests
+  - Art/CurseForge.png
+  - Art/Logo-source.png
+  - Art/Minimap-16.png
+  - Art/Minimap-20.png
+  - Art/Minimap-28.png
+  - Art/Minimap-64.png
+  - Art/Minimap-source.png
+  - Art/Prompts.md

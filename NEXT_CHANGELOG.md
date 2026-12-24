@@ -1,0 +1,2 @@
+- Added the MIT license for the addon's original code and artwork.
+- Added tag-driven ZIP packaging and GitHub releases using the same packager as FarmerNodes.
