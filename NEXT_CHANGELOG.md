@@ -1,2 +1,2 @@
-- Added the MIT license for the addon's original code and artwork.
-- Added tag-driven ZIP packaging and GitHub releases using the same packager as FarmerNodes.
+- First CurseForge release for World of Warcraft Forever.
+- Includes the fix for running Salt Shaker reminders disappearing after reload on an alt.
