@@ -685,6 +685,28 @@ fire("PLAYER_LOGIN")
 flush()
 eq(stack:IsShown(), false, "reload scan still checks that the profession is learned")
 
+-- Reload on an alt with a recorded running shaker cooldown and a cleared
+-- confirmation flag, as after a transient inventory scan on the crafter.
+local saltCrafter = {
+    timers = {salt = {name="Salt Shaker", due=now+86400, checked=now, source="Bags"}},
+    skills = {[165]=278}, bags = {[15846]=1}, confirmed = {},
+}
+ForeverCraftingCDRemindersDB = {
+    characters = {["SaltCrafter-PvE"]=saltCrafter},
+    options = {countdown=true, warningRepeat=0},
+}
+fire("PLAYER_LOGIN")
+flush()
+eq(stack.rows[1].data.owner, "SaltCrafter-PvE", "reload shows the offline shaker owner")
+eq(stack.rows[1].data.left, 86400, "reload shows the recorded shaker countdown")
+saltCrafter.bags[15846] = 0
+A.Refresh()
+eq(stack:IsShown(), false, "recorded countdown still requires shaker stock")
+saltCrafter.bags[15846] = 1
+saltCrafter.timers.salt.due = now
+A.Refresh()
+eq(stack:IsShown(), false, "recorded countdown alone cannot verify readiness")
+
 local study = 1225469
 ForeverCraftingCDRemindersDB = {options={craftableOnly=true}}
 fire("PLAYER_LOGIN")

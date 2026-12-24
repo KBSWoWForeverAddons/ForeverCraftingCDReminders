@@ -57,18 +57,25 @@ end
 -- An old timer or a recipe listed in another player's book isn't proof.
 -- Offline characters retain the last evidence collected while playing them.
 function A.Eligible(char, key)
-    if not (char.confirmed and char.confirmed[key]) then return false end
-    if key == "study" then return char.learned and char.learned[A.STUDY_SPELL] == true end
+    local confirmed = char.confirmed and char.confirmed[key]
     local levels = char.skills or {}
     if key == "salt" then
+        local timer = char.timers.salt
+        local running = timer and timer.due and timer.due > GetServerTime()
+        -- An inventory scan can clear confirmation when the shaker is not
+        -- seen. A recorded running cooldown is usable once stock is known.
+        local recorded = running and timer.checked
+            and (timer.source == "Bags" or timer.source == "Bank" or timer.source == "Cast estimate")
+        if not (confirmed or recorded) then return false end
         -- A legacy inventory may have been overwritten at logout. Allow
         -- the recovered countdown only, never an unverified ready alert.
-        local timer = char.timers.salt
-        if timer and timer.recovered and timer.due > GetServerTime() and not char.skills then
+        if confirmed and running and timer.recovered and not char.skills then
             return hasTool(char, 15846)
         end
         return (levels[165] or 0) >= 250 and hasTool(char, 15846)
     end
+    if not confirmed then return false end
+    if key == "study" then return char.learned and char.learned[A.STUDY_SPELL] == true end
     if skill[key] == 171 and not hasTool(char, 9149) then return false end
     if not skill[key] then
         return char.learned and char.learned[tonumber(key:match("^recipe(%d+)$"))] == true
