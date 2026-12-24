@@ -2,7 +2,7 @@
 ## Title: Forever Crafting CD Reminders
 ## IconTexture: Interface\AddOns\ForeverCraftingCDReminders\Art\Minimap.tga
 ## Notes: Cross-character crafting cooldowns, ready alerts and countdowns.
-## Version: 1.5.3
+## Version: 1.5.4
 ## X-Curse-Project-ID: 1901034
 ## OptionalDeps: Syndicator
 ## SavedVariables: ForeverCraftingCDRemindersDB
