@@ -1,0 +1,21 @@
+## Interface: 16001
+## Title: Forever Crafting CD Reminders
+## IconTexture: Interface\AddOns\ForeverCraftingCDReminders\Art\Minimap.tga
+## Notes: Cross-character crafting cooldowns, ready alerts and countdowns.
+## Version: 1.5.0
+## OptionalDeps: Syndicator
+## SavedVariables: ForeverCraftingCDRemindersDB
+## AllowLoadGameType: forever
+
+Libs\LibStub.lua
+Libs\CallbackHandler-1.0.lua
+Libs\LibDataBroker-1.1.lua
+Libs\LibDBIcon-1.0.lua
+Tracker.lua
+Inventory.lua
+Materials.lua
+Opportunities.lua
+Scanner.lua
+Display.lua
+Minimap.lua
+Main.lua
