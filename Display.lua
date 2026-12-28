@@ -255,6 +255,7 @@ local options = {
     { "live", "Remind before and at completion while online" },
     { "countdown", "Include running timers in reminder cards" },
     { "craftableOnly", "Only alert with materials and tools in bags" },
+    { "evergreenPouch", "Track Evergreen Pouch when carried" },
     { "cards", "Show movable, clickable reminders" },
     { "pulse", "Pulse ready reminders" },
     { "minimap", "Show the minimap button" },
@@ -417,7 +418,7 @@ local function buildPanel()
     panel.boxes = {}
     for i, entry in ipairs(options) do
         local key = entry[1]
-        panel.boxes[key] = check(panel.settings, 2, -(i-1)*24, entry[2], function(v) A.opt[key] = v end)
+        panel.boxes[key] = check(panel.settings, 2, -(i-1)*22, entry[2], function(v) A.opt[key] = v end)
     end
     buildTiming(panel.settings, -247, panel)
     panel.repeatLimit = button(panel.settings, "", 6, -277, 178, function()

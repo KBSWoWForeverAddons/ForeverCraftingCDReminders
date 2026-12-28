@@ -58,6 +58,7 @@ end
 -- Offline characters retain the last evidence collected while playing them.
 function A.Eligible(char, key)
     local confirmed = char.confirmed and char.confirmed[key]
+    if key == "pouch" then return confirmed and A.ShowPouch(char) end
     local levels = char.skills or {}
     if key == "salt" then
         local timer = char.timers.salt

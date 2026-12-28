@@ -1,10 +1,11 @@
 local _, A = ...
 
 -- Quantities for one use. Tools are checked once across all alternatives.
-local tools = { salt = 15846, transmute = 9149, gold = 9149, silver = 9149 }
+local tools = { salt = 15846, pouch = A.POUCH_ITEM, transmute = 9149, gold = 9149, silver = 9149 }
 local fixed = {
     salt = { [8150] = 1 }, cloth = { [14256] = 2 },
     gold = { [3575] = 1 }, silver = { [3860] = 1 },
+    pouch = { [11018] = 2, [11022] = 1 },
 }
 local transmutes = {
     [17187] = { "Arcanite", { [12359] = 1, [12363] = 1 } },
@@ -25,6 +26,7 @@ end
 
 local names = {
     [15846] = "Salt Shaker", [9149] = "Philosopher's Stone",
+    [A.POUCH_ITEM] = "Evergreen Pouch", [11018] = "Un'Goro Soil", [11022] = "Packet of Tharlendris Seeds",
     [8150] = "Deeprock Salt", [14256] = "Felcloth", [3575] = "Iron Bar",
     [3860] = "Mithril Bar", [12359] = "Thorium Bar", [12363] = "Arcane Crystal",
     [251291] = "Heavy Thorium Bar", [248819] = "Fel Crystal", [7077] = "Heart of Fire",

@@ -41,7 +41,7 @@ end
 
 function A.ScanItems()
     local C, index = C_Container, Enum.BagIndex
-    local found, best, location
+    local found, best, location, pouchFound, pouchLeft
     local function scan(bag, where, counts)
         if not bag then return 0 end
         local size = query(C.GetContainerNumSlots, bag) or 0
@@ -62,6 +62,9 @@ function A.ScanItems()
                 if not location or (left and (not best or left > best)) then
                     location, best = where, left
                 end
+            elseif id == A.POUCH_ITEM and where == "Bags" then
+                pouchFound = true
+                pouchLeft = remaining(query(C.GetContainerItemCooldown, bag, slot))
             end
         end
         return size
@@ -74,6 +77,14 @@ function A.ScanItems()
     if slots > 0 then
         bags.checked = GetServerTime()
         A.me.bags = bags
+    end
+    if pouchFound then
+        A.pouchInBags = true
+        local byID = remaining(query(C_Item.GetItemCooldown, A.POUCH_ITEM))
+        if byID and byID > 0 then pouchLeft = longest(pouchLeft, byID) end
+        A.Record("pouch", pouchLeft, "Bags", query(C_Item.GetItemIconByID, A.POUCH_ITEM))
+    elseif slots > 0 then
+        A.pouchInBags, A.me.confirmed.pouch = nil, nil
     end
     if A.bankOpen then
         local bank, complete = A.NewCounts(), true
@@ -236,6 +247,10 @@ local hours = { [19566] = 71, [18560] = 95, [17187] = 47, [1317279] = 47, [A.STU
     [11479] = 1, [11480] = 1, [25146] = 1/6 }
 function A.Crafted(id)
     if not readable(id) then return end
+    if id == 13399 and A.pouchInBags then
+        A.Record("pouch", 600, "Cast estimate")
+        return true
+    end
     local key = id == 19566 and "salt" or id == A.STUDY_SPELL and "study" or A.spells[id]
     if not key then return end
     if key ~= "salt" then A.me.learned[id] = true end

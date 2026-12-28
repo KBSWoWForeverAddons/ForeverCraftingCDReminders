@@ -1,8 +1,10 @@
 local _, A = ...
 
 A.STUDY_SPELL = 1225469
+A.POUCH_ITEM = 11020
 A.groups = {
     study = { name = "Dedicated Study", icon = 133740 },
+    pouch = { name = "Evergreen Pouch", icon = "Interface\\Icons\\INV_Misc_Bag_18" },
     salt = { name = "Salt Shaker", icon = 133997 },
     cloth = { name = "Mooncloth", icon = 132895 },
     transmute = { name = "Alchemy transmute", icon = 134459 },
@@ -21,7 +23,7 @@ A.SILENT = -2
 local defaults = {
     login = true, live = true, countdown = false, craftableOnly = false,
     cards = true, pulse = true, raid = false, sound = false, warningLead = 0, warningRepeat = 1800,
-    minimap = true, badge = true,
+    minimap = true, badge = true, evergreenPouch = false,
 }
 
 function A.Initialize(db, player)
@@ -41,13 +43,13 @@ function A.Initialize(db, player)
     A.me.confirmed = A.me.confirmed or {}
     -- Recipe cooldowns can be unreadable with the profession closed.
     -- Retain verified readings and let the login scan update them.
-    -- Salt Shaker and Dedicated Study need fresh readings when ready.
+    -- Item cooldowns and Dedicated Study need fresh readings when ready.
     for key, t in pairs(A.me.timers) do
-        if not t.due or ((key == "salt" or key == "study") and t.due <= GetServerTime()) then
+        if not t.due or ((key == "salt" or key == "study" or key == "pouch") and t.due <= GetServerTime()) then
             A.me.confirmed[key] = nil
         end
     end
-    A.saltZero = nil
+    A.saltZero, A.pouchInBags = nil, nil
     A.seen, A.active, A.lastLeft, A.pending = {}, {}, {}, {}
 end
 
@@ -75,11 +77,16 @@ function A.Record(key, seconds, source, icon, name)
     A.me.confirmed[key] = true
 end
 
+function A.ShowPouch(char)
+    return A.opt.evergreenPouch and char == A.me and A.pouchInBags
+end
+
 function A.Rows(now)
     local rows = {}
     for owner, char in pairs(A.db.characters) do
         for key, t in pairs(char.timers) do
-            if key ~= "study" or (char.learned and char.learned[A.STUDY_SPELL]) then
+            if (key ~= "study" or (char.learned and char.learned[A.STUDY_SPELL]))
+                and (key ~= "pouch" or A.ShowPouch(char)) then
                 local left = t.due and math.max(0, t.due - now)
                 local since = left == 0 and (t.due > 0 and t.due or t.firstReady)
                 rows[#rows + 1] = {
@@ -102,6 +109,10 @@ end
 -- running timer crosses the selected lead time, without reopening a card.
 function A.UpdateAlerts(rows)
     local cards, fresh, nextDue = {}, {}, nil
+    if not A.ShowPouch(A.me) then
+        local id = A.player .. "/pouch"
+        A.seen[id], A.active[id], A.pending[id], A.lastLeft[id] = nil, nil, nil, nil
+    end
     local opt = A.opt
     local now = GetServerTime()
     local function wake(at)

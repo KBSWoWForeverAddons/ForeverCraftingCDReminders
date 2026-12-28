@@ -85,6 +85,7 @@ The alias `/fccd` works as well. Settings are also available in the game's AddOn
 ## Coverage and limits
 
 - Dedicated Study (spell 1225469) is picked up from the spellbook for characters who know it. It gets a ready card by default and follows your warning settings. The addon reads the spell cooldown when available and uses a 23-hour estimate after a successful cast. Use it from the spellbook. No materials are required.
+- Enable **Track Evergreen Pouch when carried** in Reminders to track its 10-minute cooldown while playing a character with the pouch in their bags. The materials filter checks for two Un'Goro Soil and one Packet of Tharlendris Seeds. [Evergreen Pouch in WoW Forever](https://www.wowhead.com/forever/item=11020/evergreen-pouch)
 
 - Salt Shaker, Mooncloth, Iron to Gold, Mithril to Truesilver and the shared alchemy cooldown for Arcanite, Legionite and elemental transmutes. The open profession scan also captures other learned recipes when the client reports a positive remaining time.
 - The client supplies remaining time when available. A successful local cast of a built-in recipe or Salt Shaker can provide a fallback estimate, marked with **~**. The addon never reconstructs an old cast from a fixed duration. **Unknown** means an item or recipe was found without a usable time. The cooldown and consumable status are displayed separately.

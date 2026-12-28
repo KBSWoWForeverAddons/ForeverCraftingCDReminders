@@ -750,4 +750,51 @@ flush()
 for _, row in ipairs(A.Rows(now)) do
     assert(row.key ~= "study", "unlearning Study hides the saved row")
 end
+
+local pouch = 11020
+local pouchAlt = {timers={pouch={name="Evergreen Pouch", due=0}}, bags={[pouch]=1}, confirmed={pouch=true}}
+ForeverCraftingCDRemindersDB = {
+    characters={["PouchAlt-PvE"]=pouchAlt}, options={craftableOnly=true},
+}
+bags, cds, stacks = {[0]={pouch, 11018}, [6]={11022}}, {[0]={0,0,1}}, {[0]={[2]=2}}
+A.bankOpen = nil
+fire("PLAYER_LOGIN")
+flush()
+eq(A.opt.evergreenPouch, false, "Evergreen Pouch is opt-in")
+eq(#A.Rows(now), 0, "disabled pouch stays off the timers list")
+cmd("settings")
+local pouchOption = ForeverCraftingCDPanel.boxes.evergreenPouch
+local function enablePouch(enabled)
+    pouchOption:SetChecked(enabled)
+    pouchOption.scripts.OnClick(pouchOption)
+end
+enablePouch(true)
+eq(#A.Rows(now), 1, "only the current character's pouch is shown")
+eq(A.Rows(now)[1].owner, A.player, "pouch belongs to the logged-in character")
+fire("BANKFRAME_OPENED")
+flush()
+eq(A.Materials(A.me, "pouch").text, "Use bank", "banked seeds count toward materials")
+eq(stack:IsShown(), false, "banked seeds do not pass the materials filter")
+bags[0][3], bags[6] = 11022, {}
+fire("BAG_UPDATE_DELAYED")
+flush()
+eq(stack.rows[1].data.key, "pouch", "ready pouch alerts after restocking")
+fire("UNIT_SPELLCAST_SUCCEEDED", "player", "pouchcast", 13399)
+flush()
+eq(A.me.timers.pouch.due, now+600, "pouch cast estimates the ten-minute cooldown")
+cds[0] = {GetTime()-30,600,1}
+fire("BAG_UPDATE_COOLDOWN")
+flush()
+eq(A.me.timers.pouch.due, now+570, "bag cooldown replaces the cast estimate")
+now = now+570
+tick()
+eq(stack.rows[1].data.key, "pouch", "pouch alerts when cooldown expires")
+enablePouch(false)
+eq(stack:IsShown(), false, "disabling the option removes the card immediately")
+enablePouch(true)
+bags[0], bags[6] = {11018, 11022}, {pouch}
+fire("BAG_UPDATE_DELAYED")
+flush()
+eq(#A.Rows(now), 0, "banking the pouch hides its timer")
+eq(stack:IsShown(), false, "banking the pouch removes its card")
 print("All cooldown tests passed.")

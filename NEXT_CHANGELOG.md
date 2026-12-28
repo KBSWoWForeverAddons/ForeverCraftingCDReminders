@@ -1,2 +1,2 @@
-- First CurseForge release for World of Warcraft Forever.
-- Includes the fix for running Salt Shaker reminders disappearing after reload on an alt.
+- Added an optional Evergreen Pouch reminder. Enable **Track Evergreen Pouch when carried** in Reminders to track its 10-minute cooldown on the character carrying it.
+- The materials filter checks for two Un'Goro Soil and one Packet of Tharlendris Seeds before showing the pouch reminder.
